@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wasteland Survivor RPG</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Courier New', monospace; touch-action: none; }
+        #ui-layer { position: absolute; top: 10px; left: 10px; color: #0f0; pointer-events: none; width: 100%; }
+        #health-wrap { width: 200px; height: 15px; border: 2px solid #0f0; background: #200; margin-bottom: 5px; }
+        #health-bar { width: 100%; height: 100%; background: #0f0; transition: width 0.3s; }
+        #level-up-modal { 
+            display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.9); color: #0f0; flex-direction: column; 
+            align-items: center; justify-content: center; z-index: 100; text-align: center;
+        }
+        .upgrade-btn { padding: 15px; background: #020; color: #0f0; border: 2px solid #0f0; cursor: pointer; margin: 10px; min-width: 200px; pointer-events: auto; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <div id="ui-layer">
+        <div id="health-wrap"><div id="health-bar"></div></div>
+        <div id="stats">LVL: 1 | XP: 0 | Saved: 0</div>
+        <div id="loc-name">WASTELAND</div>
+    </div>
+
+    <div id="level-up-modal">
+        <h1>LEVEL UP!</h1>
+        <p>CHOOSE AN ENHANCEMENT:</p>
+        <div id="upgrade-options"></div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <script type="module" src="js/engine.js"></script>
+</body>
+</html>
